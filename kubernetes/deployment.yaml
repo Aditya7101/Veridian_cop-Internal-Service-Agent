@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: veridian-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: veridian
+  template:
+    metadata:
+      labels:
+        app: veridian
+    spec:
+      containers:
+        - name: veridian-container
+          image: veridian-internal-service-agent:3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: veridian-secrets
+                  key: GEMINI_API_KEY

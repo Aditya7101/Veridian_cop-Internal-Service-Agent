@@ -3,3 +3,11 @@ venv/
 __pycache__/
 *.pyc
 veridian.db
+# Kubernetes secrets
+kubernetes/secret.env
+
+# Database files
+*.db
+
+# Local data
+data/
