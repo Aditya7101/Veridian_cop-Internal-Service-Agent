@@ -1,0 +1,19 @@
+
+services:
+  veridian:
+    build: .
+    container_name: veridian-app
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - .env
+
+    environment:
+      DATABASE_PATH: /data/veridian.db
+
+    volumes:
+      - ./data:/data
+
+    restart: unless-stopped

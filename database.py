@@ -1,8 +1,9 @@
+import os
 import sqlite3
 from datetime import datetime
 
 
-DATABASE_NAME = "veridian.db"
+DATABASE_NAME = os.getenv("DATABASE_PATH", "veridian.db")
 
 
 def get_connection():
